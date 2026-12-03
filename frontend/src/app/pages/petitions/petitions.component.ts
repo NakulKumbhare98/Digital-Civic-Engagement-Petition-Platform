@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { finalize } from 'rxjs';
 import { AuthService } from '../../services/auth.service';
+import { API_BASE_URL } from '../../services/auth.service';
 
 export interface Petition {
   _id?: string;
@@ -44,7 +45,7 @@ export class Petitions implements OnInit {
   private readonly http = inject(HttpClient);
   private readonly cdr = inject(ChangeDetectorRef);
   private readonly authService = inject(AuthService);
-  private readonly apiUrl = 'http://localhost:5000/api/petitions';
+  private readonly apiUrl = `${API_BASE_URL}/petitions`;
 
   activeTab: 'all' | 'my' | 'signed' = 'all';
   searchText = '';

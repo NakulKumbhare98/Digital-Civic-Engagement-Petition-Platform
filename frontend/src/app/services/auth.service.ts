@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, catchError, finalize, map, of, tap } from 'rxjs';
 import { AuthData, AuthResponse, RegisterPayload, User, UserResponse } from '../models/api.models';
 
-export const API_BASE_URL = 'http://localhost:5000/api';
+export const API_BASE_URL ='https://digital-civic-engagement-petition.onrender.com/api';
 const TOKEN_KEY = 'civix_token';
 
 @Injectable({ providedIn: 'root' })

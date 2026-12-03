@@ -2,8 +2,8 @@ import { Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { DashboardResponse } from '../models/api.models';
+import { API_BASE_URL } from './auth.service';
 
-const API_BASE_URL = 'http://localhost:5000/api';
 const TOKEN_KEY = 'civix_token';
 
 @Injectable({ providedIn: 'root' })

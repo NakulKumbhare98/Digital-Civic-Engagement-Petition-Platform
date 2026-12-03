@@ -1,6 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { API_BASE_URL } from './auth.service';
 
 export interface PollOption {
   _id?: string;
@@ -50,7 +51,7 @@ export interface CreatePollRequest {
 })
 export class PollService {
   private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:5000/api/polls';
+  private apiUrl = `${API_BASE_URL}/polls`;
 
   getPolls(params?: {
     search?: string;
