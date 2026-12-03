@@ -375,3 +375,93 @@ small {
   }
 }
 
+
+/* =========================================
+   CIVIX - ERROR TOAST NOTIFICATION
+========================================= */
+
+.error-toast {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  z-index: 9999;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: max-content;
+  max-width: min(420px, calc(100vw - 40px));
+  box-sizing: border-box;
+
+  padding: 15px 20px;
+
+  background: #fff5f1;
+  color: #a83e2d;
+
+  border: 1px solid rgba(215, 103, 62, 0.18);
+  border-left: 4px solid #d7673e;
+  border-radius: 10px;
+
+  box-shadow: 0 8px 28px rgba(23, 61, 64, 0.15);
+
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.5;
+
+  animation: toastSlideIn 0.35s ease-out;
+}
+
+/* Error Icon */
+.error-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex: 0 0 25px;
+  width: 25px;
+  height: 25px;
+
+  border-radius: 50%;
+
+  background: #d7673e;
+  color: #fffdf8;
+
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+/* Toast Entrance Animation */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 560px) {
+  .error-toast {
+    top: 15px;
+    right: 15px;
+    left: 15px;
+
+    width: auto;
+    max-width: none;
+
+    padding: 13px 15px;
+    font-size: 0.82rem;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .error-toast {
+    animation: none;
+  }
+}
